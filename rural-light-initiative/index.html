@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Light Initiative | Powering Rural India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fef9f0 0%, #fff7ed 100%);
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            background: #1a202c;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo a {
+            color: #f4a261;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li a, .nav-links li button {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .nav-links li a:hover, .nav-links li button:hover {
+            color: #f4a261;
+        }
+
+        .user-welcome {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(244, 162, 97, 0.2);
+            padding: 6px 15px;
+            border-radius: 30px;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #f4a261;
+            color: #f4a261;
+            padding: 6px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover {
+            background: #f4a261;
+            color: #1a202c;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3b 100%);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #f4a261;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #f4a261;
+            color: #1a472a;
+        }
+
+        .btn-primary:hover {
+            background: #e76f51;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid #f4a261;
+            background: transparent;
+            color: #f4a261;
+        }
+
+        .btn-outline:hover {
+            background: #f4a261;
+            color: #1a472a;
+        }
+
+        .full-width {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 60px 20px;
+            background: white;
+            gap: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: #f4a261;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: #1a472a;
+            font-weight: 700;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 20px;
+            background: #f7fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: #1a472a;
+        }
+
+        .section-title span {
+            color: #f4a261;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #f4a26120, #e76f5120);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: #e76f51;
+        }
+
+        .feature h3 {
+            margin-bottom: 15px;
+            color: #1a472a;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #1a472a, #2d5a3b);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Forms */
+        .form-page {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .auth-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header i {
+            font-size: 3rem;
+            color: #f4a261;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f4a261;
+        }
+
+        .demo-credentials {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .demo-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.85rem;
+            background: #f7fafc;
+            padding: 8px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        /* Dashboard */
+        .dashboard-container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .dashboard-header {
+            margin-bottom: 40px;
+        }
+
+        .dashboard-header h1 {
+            color: #1a472a;
+            font-size: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f4a26120;
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+            color: #f4a261;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .issue-item, .idea-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+
+        button.small {
+            background: #f4a261;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-top: 8px;
+        }
+
+        button.small:hover {
+            background: #e76f51;
+        }
+
+        .stats-mini {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+        }
+
+        .stat-mini-item {
+            text-align: center;
+        }
+
+        .stat-mini-item span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f4a261;
+        }
+
+        .ideas-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .idea-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-vote {
+            background: #f4a261;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .message-box {
+            margin-top: 20px;
+        }
+
+        .success {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #718096;
+        }
+
+        /* Solutions Page */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+
+        .solution-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .solution-card i {
+            font-size: 3rem;
+            color: #f4a261;
+            margin-bottom: 20px;
+        }
+
+        .solution-tag {
+            display: inline-block;
+            background: #f4a261;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 50px 20px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #2d3748;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            nav { flex-direction: column; gap: 15px; }
+            .nav-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <div id="page-content"></div>
+
+    <script>
+        // ============ APP STATE ============
+        const App = {
+            currentUser: null,
+            currentPage: 'home',
+            
+            init() {
+                const saved = localStorage.getItem('ruralLightUser');
+                if (saved) this.currentUser = JSON.parse(saved);
+                this.renderNavbar();
+                this.renderPage();
+            },
+            
+            setUser(user) {
+                this.currentUser = user;
+                if (user) localStorage.setItem('ruralLightUser', JSON.stringify(user));
+                else localStorage.removeItem('ruralLightUser');
+                this.renderNavbar();
+                this.renderPage();
+            },
+            
+            getUser() { return this.currentUser; },
+            isLoggedIn() { return this.currentUser !== null; },
+            isAdmin() { return this.currentUser && this.currentUser.role === 'admin'; },
+            
+            logout() {
+                this.setUser(null);
+                this.navigateTo('home');
+            },
+            
+            renderNavbar() {
+                const container = document.getElementById('navbar-container');
+                if (!container) return;
+                const user = this.currentUser;
+                let authHtml = '';
+                if (user) {
+                    authHtml = `
+                        <span class="user-welcome"><i class="fas fa-user-circle"></i> ${user.name}</span>
+                        <button onclick="App.logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    `;
+                } else {
+                    authHtml = '<li><button onclick="App.navigateTo(\'login\')"><i class="fas fa-sign-in-alt"></i> Login</button></li>';
+                }
+                
+                const adminLink = user?.role === 'admin' ? '<li><button onclick="App.navigateTo(\'admin\')"><i class="fas fa-user-shield"></i> Admin</button></li>' : '';
+                const userLink = user && user.role !== 'admin' ? '<li><button onclick="App.navigateTo(\'user\')"><i class="fas fa-tachometer-alt"></i> Dashboard</button></li>' : '';
+                
+                container.innerHTML = `
+                    <nav>
+                        <div class="logo"><button onclick="App.navigateTo('home')" style="background:none;border:none;font-size:1.6rem;font-weight:700;color:#f4a261;cursor:pointer;"><i class="fas fa-sun"></i> Rural Light</button></div>
+                        <ul class="nav-links">
+                            <li><button onclick="App.navigateTo('home')"><i class="fas fa-home"></i> Home</button></li>
+                            <li><button onclick="App.navigateTo('about')"><i class="fas fa-info-circle"></i> About</button></li>
+                            <li><button onclick="App.navigateTo('solutions')"><i class="fas fa-solar-panel"></i> Solutions</button></li>
+                            <li><button onclick="App.navigateTo('ideas')"><i class="fas fa-lightbulb"></i> Ideas</button></li>
+                            <li><button onclick="App.navigateTo('report')"><i class="fas fa-exclamation-triangle"></i> Report</button></li>
+                            <li><button onclick="App.navigateTo('contact')"><i class="fas fa-envelope"></i> Contact</button></li>
+                            ${userLink}
+                            ${adminLink}
+                            ${authHtml}
+                        </ul>
+                    </nav>
+                `;
+            },
+            
+            navigateTo(page) {
+                this.currentPage = page;
+                this.renderPage();
+                window.scrollTo(0, 0);
+            },
+            
+            getIssues() {
+                const issues = localStorage.getItem('ruralLightIssues');
+                if (!issues) {
+                    const defaultIssues = [
+                        { id: '1', location: 'Kakuma Village', description: 'Streetlight near school not working', status: 'pending', reportedBy: 'user@ruralight.org', date: new Date().toISOString() },
+                        { id: '2', location: 'Nanyori Hamlet', description: 'Solar panel cracked after storm', status: 'in-progress', reportedBy: 'admin@ruralight.org', date: new Date().toISOString() }
+                    ];
+                    localStorage.setItem('ruralLightIssues', JSON.stringify(defaultIssues));
+                    return defaultIssues;
+                }
+                return JSON.parse(issues);
+            },
+            
+            saveIssues(issues) {
+                localStorage.setItem('ruralLightIssues', JSON.stringify(issues));
+            },
+            
+            getIdeas() {
+                const ideas = localStorage.getItem('ruralLightIdeas');
+                if (!ideas) {
+                    const defaultIdeas = [
+                        { id: '1', title: 'Solar Micro-Grid Sharing', description: 'Create community battery swapping stations for shared energy access', votes: 12, author: 'user@ruralight.org' },
+                        { id: '2', title: 'Phone Charging Stations', description: 'Add USB charging ports to all light poles', votes: 28, author: 'user@ruralight.org' }
+                    ];
+                    localStorage.setItem('ruralLightIdeas', JSON.stringify(defaultIdeas));
+                    return defaultIdeas;
+                }
+                return JSON.parse(ideas);
+            },
+            
+            saveIdeas(ideas) {
+                localStorage.setItem('ruralLightIdeas', JSON.stringify(ideas));
+            },
+            
+            renderPage() {
+                const container = document.getElementById('page-content');
+                if (!container) return;
+                
+                if (this.currentPage === 'home') this.renderHome(container);
+                else if (this.currentPage === 'login') this.renderLogin(container);
+                else if (this.currentPage === 'report') this.renderReport(container);
+                else if (this.currentPage === 'user') this.renderUserDashboard(container);
+                else if (this.currentPage === 'admin') this.renderAdminDashboard(container);
+                else if (this.currentPage === 'about') this.renderAbout(container);
+                else if (this.currentPage === 'solutions') this.renderSolutions(container);
+                else if (this.currentPage === 'ideas') this.renderIdeas(container);
+                else if (this.currentPage === 'contact') this.renderContact(container);
+                else this.renderHome(container);
+            },
+            
+            renderHome(container) {
+                container.innerHTML = `
+                    <section class="hero">
+                        <div class="hero-content">
+                            <h1>Light Every Home<br><span>Empower Every Dream</span></h1>
+                            <p>Bringing sustainable solar lighting to off-grid rural communities across India.</p>
+                            <div class="hero-buttons">
+                                <button onclick="App.navigateTo('report')" class="btn btn-primary"><i class="fas fa-exclamation-triangle"></i> Report Issue</button>
+                                <button onclick="App.navigateTo('about')" class="btn btn-outline"><i class="fas fa-info-circle"></i> Learn More</button>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="stats">
+                        <div class="stat-card"><i class="fas fa-solar-panel"></i><h3>2,847+</h3><p>Solar Lights Installed</p></div>
+                        <div class="stat-card"><i class="fas fa-village"></i><h3>156+</h3><p>Villages Covered</p></div>
+                        <div class="stat-card"><i class="fas fa-users"></i><h3>45k+</h3><p>Lives Impacted</p></div>
+                        <div class="stat-card"><i class="fas fa-smile"></i><h3>98%</h3><p>Satisfaction Rate</p></div>
+                    </section>
+                    
+                    <section class="features">
+                        <div class="container">
+                            <h2 class="section-title">How We Bring <span>Light to Rural India</span></h2>
+                            <div class="feature-grid">
+                                <div class="feature" onclick="App.navigateTo('solutions')">
+                                    <div class="feature-icon"><i class="fas fa-solar-panel"></i></div>
+                                    <h3>Solar Installations</h3>
+                                    <p>Durable LED solar streetlights with 5-year warranty</p>
+                                </div>
+                                <div class="feature" onclick="App.navigateTo('solutions')">
+                                    <div class="feature-icon"><i class="fas fa-chalkboard-user"></i></div>
+                                    <h3>Community Training</h3>
+                                    <p>Local youth trained as solar technicians</p>
+                                </div>
+                                <div class="feature" onclick="App.navigateTo('ideas')">
+                                    <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                                    <h3>Idea Incubation</h3>
+                                    <p>Submit and vote on grassroots solutions</p>
+                                </div>
+                                <div class="feature" onclick="App.navigateTo('contact')">
+                                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                                    <h3>24/7 Support</h3>
+                                    <p>Quick response team for any issues</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="cta">
+                        <div class="cta-content">
+                            <h2>Join the Light Movement</h2>
+                            <p>Your small contribution can bring light to an entire village</p>
+                            <button onclick="App.navigateTo('contact')" class="btn btn-primary btn-large">Get Involved <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </section>
+                    
+                    <footer>
+                        <div class="footer-content">
+                            <div class="footer-section">
+                                <h3><i class="fas fa-sun"></i> Rural Light Initiative</h3>
+                                <p>Bringing sustainable energy solutions to rural communities across India.</p>
+                            </div>
+                            <div class="footer-section">
+                                <h4>Quick Links</h4>
+                                <button onclick="App.navigateTo('about')" style="background:none;border:none;color:#a0aec0;cursor:pointer;display:block;margin:5px 0;">About Us</button>
+                                <button onclick="App.navigateTo('solutions')" style="background:none;border:none;color:#a0aec0;cursor:pointer;display:block;margin:5px 0;">Solutions</button>
+                                <button onclick="App.navigateTo('ideas')" style="background:none;border:none;color:#a0aec0;cursor:pointer;display:block;margin:5px 0;">Share Ideas</button>
+                            </div>
+                            <div class="footer-section">
+                                <h4>Contact Us</h4>
+                                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                                <p><i class="fas fa-envelope"></i> info@ruralight.org</p>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <p>© 2025 Rural Light Initiative — Brighter tomorrows for rural India</p>
+                        </div>
+                    </footer>
+                `;
+            },
+            
+            renderLogin(container) {
+                container.innerHTML = `
+                    <div class="form-page">
+                        <div class="auth-card">
+                            <div class="auth-header"><i class="fas fa-sun"></i><h2>Welcome Back!</h2><p>Login to access your dashboard</p></div>
+                            <form id="loginFormElement">
+                                <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="loginEmail" placeholder="Enter your email" required></div>
+                                <div class="form-group"><label><i class="fas fa-lock"></i> Password</label><input type="password" id="loginPassword" placeholder="Enter password" required></div>
+                                <button type="submit" class="btn btn-primary full-width"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                            </form>
+                            <div class="demo-credentials">
+                                <p><i class="fas fa-info-circle"></i> Demo Credentials:</p>
+                                <div class="demo-row">
+                                    <span><strong>👤 User:</strong> user@ruralight.org</span>
+                                    <span><strong>👑 Admin:</strong> admin@ruralight.org</span>
+                                </div>
+                                <p class="demo-note">(Any password works)</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('loginFormElement')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('loginEmail').value.trim();
+                    if (email === 'admin@ruralight.org') {
+                        App.setUser({ email, role: 'admin', name: 'Admin User' });
+                        App.navigateTo('admin');
+                    } else if (email === 'user@ruralight.org' || email) {
+                        App.setUser({ email, role: 'user', name: email.split('@')[0] });
+                        App.navigateTo('user');
+                    } else {
+                        alert('Invalid credentials');
+                    }
+                });
+            },
+            
+            renderReport(container) {
+                const user = this.getUser();
+                if (!user) {
+                    this.navigateTo('login');
+                    return;
+                }
+                container.innerHTML = `
+                    <div class="form-page">
+                        <div class="auth-card">
+                            <div class="auth-header"><i class="fas fa-exclamation-triangle"></i><h2>Report an Issue</h2><p>Help us fix problems faster</p></div>
+                            <form id="reportFormElement">
+                                <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> Village / Location *</label><input type="text" id="reportLocation" placeholder="e.g., Kipsongo Village" required></div>
+                                <div class="form-group"><label><i class="fas fa-file-alt"></i> Issue Description *</label><textarea id="reportDesc" rows="4" placeholder="Describe the problem" required></textarea></div>
+                                <div class="form-group"><label><i class="fas fa-user"></i> Your Name</label><input type="text" id="reportName" placeholder="Optional"></div>
+                                <button type="submit" class="btn btn-primary full-width"><i class="fas fa-paper-plane"></i> Submit Report</button>
+                            </form>
+                            <div id="reportMessage"></div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('reportFormElement')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const location = document.getElementById('reportLocation').value;
+                    const description = document.getElementById('reportDesc').value;
+                    if (!location || !description) { alert('Please fill all fields'); return; }
+                    const newIssue = { id: Date.now().toString(), location, description, status: 'pending', reportedBy: user.email, date: new Date().toISOString() };
+                    const issues = this.getIssues();
+                    issues.unshift(newIssue);
+                    this.saveIssues(issues);
+                    document.getElementById('reportMessage').innerHTML = '<div class="success"><i class="fas fa-check-circle"></i> Report submitted! Our team will review it.</div>';
+                    document.getElementById('reportFormElement').reset();
+                    setTimeout(() => document.getElementById('reportMessage').innerHTML = '', 3000);
+                });
+            },
+            
+            renderUserDashboard(container) {
+                const user = this.getUser();
+                if (!user) { this.navigateTo('login'); return; }
+                const userIssues = this.getIssues().filter(i => i.reportedBy === user.email);
+                const myIdeas = this.getIdeas().filter(i => i.author === user.email);
+                container.innerHTML = `
+                    <div class="dashboard-container">
+                        <div class="dashboard-header"><h1><i class="fas fa-tachometer-alt"></i> My Dashboard</h1><p>Welcome back, ${user.name}!</p></div>
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <div class="card-header"><i class="fas fa-clipboard-list"></i><h3>My Reports (${userIssues.length})</h3></div>
+                                <div id="userIssuesList">${userIssues.length === 0 ? '<div class="loading">No reports yet. Click "Report Issue" to submit.</div>' : 
+                                    userIssues.map(i => `<div class="issue-item"><strong>📍 ${i.location}</strong><br>📝 ${i.description}<br><span class="status-badge">${i.status}</span></div>`).join('')}</div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="card-header"><i class="fas fa-lightbulb"></i><h3>My Ideas (${myIdeas.length})</h3></div>
+                                <div id="userIdeasList">${myIdeas.length === 0 ? '<div class="loading">No ideas yet. Share your innovation!</div>' : 
+                                    myIdeas.map(i => `<div class="issue-item"><strong>💡 ${i.title}</strong><br>${i.description}<br>👍 ${i.votes} votes</div>`).join('')}</div>
+                                <button onclick="App.navigateTo('ideas')" class="btn btn-outline full-width" style="margin-top:15px"><i class="fas fa-plus"></i> Submit New Idea</button>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="card-header"><i class="fas fa-bolt"></i><h3>Quick Actions</h3></div>
+                                <button onclick="App.navigateTo('report')" class="btn btn-primary full-width" style="margin-bottom:10px"><i class="fas fa-exclamation-triangle"></i> Report Issue</button>
+                                <button onclick="App.navigateTo('ideas')" class="btn btn-outline full-width"><i class="fas fa-lightbulb"></i> Explore Ideas</button>
+                                <button onclick="App.navigateTo('solutions')" class="btn btn-outline full-width" style="margin-top:10px"><i class="fas fa-solar-panel"></i> View Solutions</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            renderAdminDashboard(container) {
+                const user = this.getUser();
+                if (!user || user.role !== 'admin') { this.navigateTo('login'); return; }
+                const issues = this.getIssues();
+                const ideas = this.getIdeas();
+                
+                const renderContent = () => {
+                    const issuesContainer = document.getElementById('adminIssuesList');
+                    const ideasContainer = document.getElementById('adminIdeasList');
+                    if (issuesContainer) {
+                        issuesContainer.innerHTML = issues.map(issue => `
+                            <div class="issue-item">
+                                <strong>📍 ${issue.location}</strong><br>
+                                📝 ${issue.description}<br>
+                                <span class="status-badge">${issue.status}</span> 
+                                <span style="font-size:0.75rem">by ${issue.reportedBy}</span><br>
+                                ${issue.status !== 'resolved' ? `<button class="small" onclick="App.updateIssue('${issue.id}', 'resolved')"><i class="fas fa-check"></i> Resolve</button>` : '<span style="color:green">✓ Resolved</span>'}
+                            </div>
+                        `).join('') || '<div class="loading">No issues reported</div>';
+                    }
+                    if (ideasContainer) {
+                        ideasContainer.innerHTML = ideas.map(idea => `
+                            <div class="issue-item">
+                                <strong>💡 ${idea.title}</strong><br>
+                                ${idea.description}<br>
+                                👍 ${idea.votes} votes by ${idea.author}<br>
+                                <button class="small" onclick="App.deleteIdea('${idea.id}')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        `).join('') || '<div class="loading">No ideas submitted</div>';
+                    }
+                    const totalSpan = document.getElementById('totalIssues');
+                    const resolvedSpan = document.getElementById('resolvedIssues');
+                    const ideasSpan = document.getElementById('totalIdeas');
+                    if (totalSpan) totalSpan.textContent = issues.length;
+                    if (resolvedSpan) resolvedSpan.textContent = issues.filter(i => i.status === 'resolved').length;
+                    if (ideasSpan) ideasSpan.textContent = ideas.length;
+                };
+                
+                container.innerHTML = `
+                    <div class="dashboard-container">
+                        <div class="dashboard-header"><h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1><p>Manage reports and moderate community ideas</p></div>
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card full-width">
+                                <div class="card-header"><i class="fas fa-tools"></i><h3>All Reports (${issues.length})</h3></div>
+                                <div id="adminIssuesList"></div>
+                            </div>
+                            <div class="dashboard-card full-width">
+                                <div class="card-header"><i class="fas fa-lightbulb"></i><h3>Community Ideas (${ideas.length})</h3></div>
+                                <div id="adminIdeasList"></div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="card-header"><i class="fas fa-chart-line"></i><h3>Statistics</h3></div>
+                                <div class="stats-mini">
+                                    <div class="stat-mini-item"><span id="totalIssues">${issues.length}</span>Total Reports</div>
+                                    <div class="stat-mini-item"><span id="resolvedIssues">${issues.filter(i => i.status === 'resolved').length}</span>Resolved</div>
+                                    <div class="stat-mini-item"><span id="totalIdeas">${ideas.length}</span>Ideas</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                renderContent();
+            },
+            
+            updateIssue(id, status) {
+                const issues = this.getIssues();
+                const issue = issues.find(i => i.id === id);
+                if (issue) { issue.status = status; this.saveIssues(issues); this.renderPage(); }
+            },
+            
+            deleteIdea(id) {
+                let ideas = this.getIdeas();
+                ideas = ideas.filter(i => i.id !== id);
+                this.saveIdeas(ideas);
+                this.renderPage();
+            },
+            
+            voteIdea(id) {
+                const ideas = this.getIdeas();
+                const idea = ideas.find(i => i.id === id);
+                if (idea) { idea.votes += 1; this.saveIdeas(ideas); this.renderPage(); }
+            },
+            
+            renderAbout(container) {
+                container.innerHTML = `
+                    <div class="container" style="padding:60px 20px">
+                        <h1 style="color:#1a472a;margin-bottom:20px">About Rural Light Initiative</h1>
+                        <p style="font-size:1.1rem;margin-bottom:30px">Founded in 2020, we've illuminated 156+ villages with solar power. Our mission is to eradicate energy poverty in rural India through sustainable solutions and community empowerment.</p>
+                        <h2 style="color:#1a472a;margin:30px 0 15px">Our Impact</h2>
+                        <div class="feature-grid">
+                            <div class="feature"><i class="fas fa-solar-panel" style="font-size:2.5rem;color:#f4a261"></i><h3>2,847+</h3><p>Solar Lights Installed</p></div>
+                            <div class="feature"><i class="fas fa-users" style="font-size:2.5rem;color:#f4a261"></i><h3>45,000+</h3><p>Lives Impacted</p></div>
+                            <div class="feature"><i class="fas fa-chalkboard-user" style="font-size:2.5rem;color:#f4a261"></i><h3>200+</h3><p>Local Technicians Trained</p></div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            renderSolutions(container) {
+                container.innerHTML = `
+                    <div class="container" style="padding:60px 20px">
+                        <h1 style="color:#1a472a;text-align:center;margin-bottom:20px">Sustainable Energy Solutions</h1>
+                        <p style="text-align:center;margin-bottom:50px">Innovative technologies for rural empowerment</p>
+                        <div class="solutions-grid">
+                            <div class="solution-card" onclick="App.navigateTo('report')">
+                                <i class="fas fa-solar-panel"></i>
+                                <h3>Solar Street Lights</h3>
+                                <p>Automatic dusk-to-dawn LED lights with motion sensors. Each unit provides 12+ hours of light on a full charge.</p>
+                                <div class="solution-tag">Most Popular</div>
+                            </div>
+                            <div class="solution-card" onclick="App.navigateTo('report')">
+                                <i class="fas fa-home"></i>
+                                <h3>Home Solar Kits</h3>
+                                <p>Portable 50W panels with 3 LED bulbs, phone charging ports, and a rechargeable battery. Perfect for rural households.</p>
+                            </div>
+                            <div class="solution-card" onclick="App.navigateTo('ideas')">
+                                <i class="fas fa-charging-station"></i>
+                                <h3>Community Microgrid</h3>
+                                <p>Battery swapping stations that enable shared energy access for entire communities at minimal cost.</p>
+                            </div>
+                            <div class="solution-card" onclick="App.navigateTo('contact')">
+                                <i class="fas fa-tools"></i>
+                                <h3>Repair & Maintenance</h3>
+                                <p>Trained local technicians provide ongoing support, ensuring 99% uptime for all installations.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            renderIdeas(container) {
+                const ideas = this.getIdeas();
+                container.innerHTML = `
+                    <div class="container" style="padding:60px 20px">
+                        <div style="background:white;padding:30px;border-radius:24px;margin-bottom:40px;box-shadow:0 5px 20px rgba(0,0,0,0.05)">
+                            <h3 style="color:#1a472a;margin-bottom:20px"><i class="fas fa-pen-alt"></i> Submit Your Idea</h3>
+                            <input type="text" id="newIdeaTitle" placeholder="What's your idea called?" style="width:100%;padding:12px;margin:10px 0;border-radius:12px;border:2px solid #e2e8f0;font-family:inherit">
+                            <textarea id="newIdeaDesc" placeholder="Describe your solution in detail..." rows="3" style="width:100%;padding:12px;margin:10px 0;border-radius:12px;border:2px solid #e2e8f0;font-family:inherit"></textarea>
+                            <button onclick="App.submitIdea()" class="btn btn-primary"><i class="fas fa-cloud-upload-alt"></i> Post Idea</button>
+                        </div>
+                        <h2 class="section-title">Community Ideas <span>(Vote for the best)</span></h2>
+                        <div class="ideas-list" id="ideasListContainer">
+                            ${ideas.map(idea => `
+                                <div class="idea-card">
+                                    <h3>💡 ${idea.title}</h3>
+                                    <p>${idea.description}</p>
+                                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px">
+                                        <span><i class="fas fa-thumbs-up"></i> ${idea.votes} votes</span>
+                                        <button class="btn-vote" onclick="App.voteIdea('${idea.id}')"><i class="fas fa-vote-yea"></i> Vote</button>
+                                    </div>
+                                    <div style="font-size:0.75rem;color:#718096;margin-top:10px">by ${idea.author}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            },
+            
+            submitIdea() {
+                const title = document.getElementById('newIdeaTitle')?.value.trim();
+                const desc = document.getElementById('newIdeaDesc')?.value.trim();
+                const user = this.getUser();
+                if (!title || !desc) { alert('Please fill both title and description'); return; }
+                if (!user) { alert('Please login first'); this.navigateTo('login'); return; }
+                const ideas = this.getIdeas();
+                ideas.push({ id: Date.now().toString(), title, description: desc, votes: 0, author: user.email });
+                this.saveIdeas(ideas);
+                document.getElementById('newIdeaTitle').value = '';
+                document.getElementById('newIdeaDesc').value = '';
+                this.renderPage();
+                alert('Idea submitted successfully!');
+            },
+            
+            renderContact(container) {
+                container.innerHTML = `
+                    <div class="form-page">
+                        <div class="contact-wrapper" style="display:grid;grid-template-columns:1fr 1fr;max-width:1000px;margin:60px auto;background:white;border-radius:30px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.1)">
+                            <div style="background:linear-gradient(135deg,#1a472a,#2d5a3b);color:white;padding:50px">
+                                <h2 style="margin-bottom:20px"><i class="fas fa-phone-alt"></i> Get in Touch</h2>
+                                <p>Have questions or want to partner with us? We'd love to hear from you.</p>
+                                <div style="margin:25px 0;display:flex;align-items:center;gap:15px"><i class="fas fa-map-marker-alt"></i> B-42, Sector 62, Noida, UP</div>
+                                <div style="margin:25px 0;display:flex;align-items:center;gap:15px"><i class="fas fa-phone"></i> +91 98765 43210</div>
+                                <div style="margin:25px 0;display:flex;align-items:center;gap:15px"><i class="fas fa-envelope"></i> hello@ruralight.org</div>
+                            </div>
+                            <div style="padding:50px">
+                                <h3 style="color:#1a472a;margin-bottom:25px">Send us a Message</h3>
+                                <form id="contactFormElement">
+                                    <div class="form-group"><input type="text" id="contactName" placeholder="Your Name" required style="width:100%;padding:12px;border-radius:12px;border:2px solid #e2e8f0"></div>
+                                    <div class="form-group"><input type="email" id="contactEmail" placeholder="Your Email" required style="width:100%;padding:12px;border-radius:12px;border:2px solid #e2e8f0"></div>
+                                    <div class="form-group"><textarea id="contactMsg" rows="4" placeholder="Your Message" style="width:100%;padding:12px;border-radius:12px;border:2px solid #e2e8f0;font-family:inherit"></textarea></div>
+                                    <button type="submit" class="btn btn-primary full-width"><i class="fas fa-paper-plane"></i> Send Message</button>
+                                </form>
+                                <div id="contactAck"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('contactFormElement')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    document.getElementById('contactAck').innerHTML = '<div class="success" style="margin-top:15px"><i class="fas fa-check-circle"></i> Thank you! We\'ll respond within 24 hours.</div>';
+                    e.target.reset();
+                    setTimeout(() => document.getElementById('contactAck').innerHTML = '', 4000);
+                });
+            }
+        };
+        
+        window.App = App;
+        App.init();
+    </script>
+</body>
+</html>

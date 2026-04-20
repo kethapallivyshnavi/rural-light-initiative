@@ -1,0 +1,37 @@
+<!-- ideas.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ideas | Rural Light Initiative</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+  
+  <div class="page-header">
+    <h1><i class="fas fa-lightbulb"></i> Share Your Ideas</h1>
+    <p>Your innovation can light up entire villages</p>
+  </div>
+  
+  <div class="container">
+    <div class="idea-submit-card">
+      <h3><i class="fas fa-pen-alt"></i> Submit Your Idea</h3>
+      <input type="text" id="ideaTitle" placeholder="What's your idea called?" class="form-control">
+      <textarea id="ideaDesc" placeholder="Describe your solution in detail..." rows="3" class="form-control"></textarea>
+      <button id="submitNewIdeaBtn" class="btn btn-primary"><i class="fas fa-cloud-upload-alt"></i> Post Idea</button>
+    </div>
+    
+    <h2 class="section-title">Community Ideas <span>(Vote for the best)</span></h2>
+    <div id="allIdeasList" class="ideas-list"></div>
+  </div>
+  
+  <script src="js/main.js"></script>
+  <script src="js/ideas.js"></script>
+</body>
+</html>

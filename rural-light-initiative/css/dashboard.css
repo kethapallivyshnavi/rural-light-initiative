@@ -1,0 +1,223 @@
+/* css/dashboard.css */
+.dashboard-container {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.dashboard-header {
+    margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+    color: #1a472a;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.dashboard-header h1 i {
+    color: #f4a261;
+    margin-right: 12px;
+}
+
+.dashboard-header p {
+    color: #718096;
+    font-size: 1.1rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f4a26120;
+}
+
+.card-header i {
+    font-size: 1.5rem;
+    color: #f4a261;
+}
+
+.card-header h3 {
+    color: #1a472a;
+    margin: 0;
+}
+
+.activity-list {
+    list-style: none;
+}
+
+.activity-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f7fafc;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #2d3748;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: #f4a26120;
+    transform: translateX(5px);
+}
+
+.action-btn i {
+    color: #f4a261;
+    width: 24px;
+}
+
+.issue-item, .idea-item-admin {
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+}
+
+.issue-item strong {
+    color: #1a472a;
+}
+
+button.small {
+    background: #f4a261;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    margin-right: 8px;
+    transition: background 0.3s;
+}
+
+button.small:hover {
+    background: #e76f51;
+}
+
+.stats-mini {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+}
+
+.stat-mini-item {
+    text-align: center;
+}
+
+.stat-mini-item span {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f4a261;
+}
+
+.loading {
+    color: #718096;
+    text-align: center;
+    padding: 20px;
+}
+
+.ideas-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.idea-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.idea-card h3 {
+    color: #1a472a;
+    margin-bottom: 10px;
+}
+
+.idea-votes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-vote {
+    background: #f4a261;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-vote:hover {
+    background: #e76f51;
+}
+
+.idea-submit-card {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.idea-submit-card h3 {
+    color: #1a472a;
+    margin-bottom: 20px;
+}
